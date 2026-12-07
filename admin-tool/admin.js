@@ -1,1 +1,13 @@
 
+const KEY="estateFinderAdminListings";let listings=[];
+const form=document.getElementById("listingForm"), listEl=document.getElementById("adminList");
+function save(){localStorage.setItem(KEY,JSON.stringify(listings));render();}
+function render(){if(!listings.length){listEl.innerHTML='<p class="hint">No buildings added yet.</p>';return;}listEl.innerHTML=listings.map((p,i)=>`<div class="admin-item">${p.image?`<img src="${p.image}" alt="">`:'<div class="brand-mark">EF</div>'}<div class="details"><b>${safe(p.title)}</b><div class="hint">${safe(p.location)} · ₦${Number(p.price).toLocaleString("en-NG")}</div></div><button class="danger" data-remove="${i}">Delete</button></div>`).join("");listEl.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{listings.splice(Number(b.dataset.remove),1);save();}));}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function readFile(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
+form.addEventListener("submit",async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(form).entries());const files=[...document.getElementById("photos").files];if(!files.length){alert("Please choose at least one photo.");return;}if(files.length>4){alert("Please choose no more than 4 photos.");return;}const images=await Promise.all(files.map(readFile));listings.unshift({...d,id:"property-"+Date.now(),price:Number(d.price),bedrooms:Number(d.bedrooms),image:images[0],images});save();form.reset();alert("Building added. Download listings.json when you are ready to publish.");});
+document.getElementById("clearForm").addEventListener("click",()=>form.reset());
+document.getElementById("download").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(listings,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="listings.json";a.click();URL.revokeObjectURL(url);});
+document.getElementById("import").addEventListener("click",()=>document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data))throw new Error();listings=data;save();alert("Listings imported.");}catch{alert("That file is not a valid listings.json file.");}e.target.value="";});
+try{const old=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(old))listings=old;}catch{}render();
