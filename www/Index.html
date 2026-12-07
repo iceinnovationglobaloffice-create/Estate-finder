@@ -1,85 +1,71 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#102b46" />
-  <meta name="description" content="Find available homes and contact property owners directly." />
-  <title>Estate Finder | Find your next home</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <title>Estate Finder</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">EF</span><span>Estate<span class="gold">Finder</span></span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-    <nav id="nav">
-      <a href="#homes">Find a home</a>
-      <a href="#how">How it works</a>
-      
-    </nav>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Estate <span>Finder</span></a>
+      <button id="menuBtn" class="menu-btn" type="button">☰</button>
+      <nav id="nav">
+        <a href="#home">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
-
   <main>
-    <section class="hero">
-      <div class="hero-content">
-        <span class="eyebrow">YOUR NEXT HOME STARTS HERE</span>
-        <h1>Find a place<br><span>to call home.</span></h1>
-        <p>Explore available homes, compare details and contact property owners directly.</p>
-        <a class="primary-btn" href="#homes">Explore properties <span>→</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="sun"></div><div class="building building-back"></div>
-        <div class="building building-front"><div class="windows"></div></div>
-        <div class="plant">✦</div>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <p class="eyebrow">YOUR NEXT HOME STARTS HERE</p>
+        <h1>Find a place<br>to call <span>home.</span></h1>
+        <p>Explore available homes and contact property owners directly.</p>
+        <a class="primary-btn" href="#properties">Explore properties</a>
       </div>
     </section>
-
-    <section class="search-panel" aria-label="Search homes">
-      <div class="search-field">
-        <label for="searchInput">Location or keyword</label>
-        <input id="searchInput" type="search" placeholder="e.g. Lekki, Ikeja, 2 bedroom" />
+    <section class="container search-section" id="properties">
+      <div class="section-heading">
+        <p class="eyebrow">EXPLORE LISTINGS</p>
+        <h2>Find available properties</h2>
       </div>
-      <div class="search-field">
-        <label for="typeFilter">Property type</label>
+      <div class="search-panel">
+        <input id="searchInput" type="search" placeholder="Search by location or keyword">
         <select id="typeFilter">
           <option value="">All property types</option>
-          <option>Self contain</option><option>Mini flat</option><option>2 bedroom</option>
-          <option>3 bedroom</option><option>4 bedroom</option><option>Duplex</option>
+          <option>Apartment</option><option>House</option>
+          <option>Duplex</option><option>Land</option>
+          <option>Commercial</option>
         </select>
+        <input id="maxPrice" type="number" placeholder="Maximum price (₦)">
+        <button id="searchBtn" type="button">Search</button>
+        <button id="clearFilters" type="button" class="secondary-btn">Clear</button>
       </div>
-      <div class="search-field">
-        <label for="maxPrice">Maximum annual rent (₦)</label>
-        <input id="maxPrice" type="number" min="0" placeholder="Any budget" />
-      </div>
-      <button class="search-btn" id="searchBtn">Search homes</button>
-    </section>
-
-    <section class="section" id="homes">
-      <div class="section-heading">
-        <div><span class="eyebrow">AVAILABLE PROPERTIES</span><h2>Homes you may love</h2>
-          <p class="muted">Browse listings and reach the owner without a middleman.</p></div>
-        
-      </div>
-      <div class="listing-meta"><span id="resultCount">0 properties</span><span>Updated property listings</span></div>
-      <div class="property-grid" id="propertyGrid"></div>
-      <div class="empty-state hidden" id="emptyState"><div>⌂</div><h3>No matching properties</h3><p>Try another location or clear your filters.</p><button class="outline-btn" id="clearFilters">Clear filters</button></div>
-    </section>
-
-    <section class="how-section" id="how">
-      <span class="eyebrow">SIMPLE. DIRECT. CONVENIENT.</span><h2>Finding a home made easier</h2>
-      <div class="steps">
-        <article><span>01</span><h3>Explore</h3><p>Search available properties by location, type and budget.</p></article>
-        <article><span>02</span><h3>Review</h3><p>Check the rent, property details and location before you decide.</p></article>
-        <article><span>03</span><h3>Contact the owner</h3><p>Call or send a WhatsApp message to arrange an inspection.</p></article>
+      <p id="resultCount" class="result-count">0 properties</p>
+      <div id="propertyGrid" class="property-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <h3>No properties found</h3>
+        <p>Try changing your search or check back later.</p>
       </div>
     </section>
-    <section class="owner-banner"><div><span class="eyebrow">NEED MORE INFORMATION?</span><h2>Find the right property for you.</h2><p>Contact our team to ask questions or arrange an inspection.</p></div><a class="primary-btn" href="https://wa.me/2340000000000" target="_blank" rel="noopener">Contact us →</a></section>
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <p class="eyebrow">NEED HELP?</p>
+        <h2>Looking for a property?</h2>
+        <p>Contact our team for assistance.</p>
+      </div>
+    </section>
   </main>
-
-  <footer><a class="brand" href="#"><span class="brand-mark">EF</span><span>Estate<span class="gold">Finder</span></span></a><p>© <span id="year"></span> Estate Finder. Find your place.</p><small>Always inspect a property and verify ownership before making payment.</small></footer>
-
-  <div class="toast" id="toast" role="status"></div>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Estate Finder. All rights reserved.</p>
+    </div>
+  </footer>
   <script src="app.js"></script>
 </body>
 </html>
