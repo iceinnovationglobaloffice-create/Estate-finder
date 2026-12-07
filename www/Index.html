@@ -1,71 +1,142 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#102b46">
-  <title>Estate Finder</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Estate Finder</title>
+<style>
+:root{--navy:#102b46;--blue:#183d5e;--gold:#d6ad5c;--ink:#1d2935;--muted:#718096;--cream:#f7f6f2;--line:#e7e9ed}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,system-ui,sans-serif;color:var(--ink)}a{text-decoration:none;color:inherit}button,input,select{font:inherit}
+.topbar{min-height:70px;padding:12px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:white;position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:10px}.brand-mark{background:var(--navy);color:var(--gold);padding:10px;border-radius:9px;font-size:13px}
+nav{display:flex;gap:25px;font-weight:600;font-size:14px}nav a:hover{color:#a77d32}.menu-btn{display:none;padding:8px 12px;background:white;border:1px solid var(--line);border-radius:7px;color:var(--navy)}
+.hero{min-height:370px;padding:65px 8%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(110deg,var(--cream) 0 60%,#e9edf0 60%);overflow:hidden}
+.hero-copy{max-width:550px;position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:#a77d32;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-2px;color:var(--navy);margin:15px 0}h1 span{color:#b68b43}.hero p{line-height:1.7;color:#647181;max-width:420px}
+.primary,.search-btn{display:inline-block;background:var(--navy);color:white;padding:13px 18px;border:0;border-radius:7px;font-weight:700;cursor:pointer}.primary:hover,.search-btn:hover{background:var(--blue)}
+.building-art{width:260px;height:230px;position:relative;flex-shrink:0}.sun{position:absolute;width:85px;height:85px;background:#e8c982;border-radius:50%;right:15px;top:0}.house{position:absolute;bottom:0;right:65px;width:145px;height:195px;background:white;border-top:10px solid var(--gold);box-shadow:12px 10px 25px #102b4618}.windows{position:absolute;inset:20px 15px;background:repeating-linear-gradient(90deg,transparent 0 22px,#b6c6cd 22px 33px,transparent 33px 45px),repeating-linear-gradient(0deg,transparent 0 30px,#b6c6cd 30px 40px,transparent 40px 54px)}
+.search-panel{max-width:1100px;margin:0 auto;padding:18px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:12px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #102b4612;position:relative}
+.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:11px;font-weight:bold;color:var(--navy)}.field input,.field select{width:100%;min-width:0;padding:12px;border:1px solid var(--line);border-radius:7px;background:white}
+.section{max-width:1200px;margin:auto;padding:65px 6%}.section h2,.how h2{font-size:clamp(27px,4vw,37px);color:var(--navy);margin:10px 0}.muted{font-size:13px;line-height:1.6;color:var(--muted)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px}.clear{padding:10px 14px;border:1px solid var(--navy);color:var(--navy);background:white;border-radius:7px}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:25px 0 14px}.property-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.property-card{border:1px solid var(--line);border-radius:11px;overflow:hidden}.property-image{height:185px;background:linear-gradient(135deg,#e8edf0,#d3dfe1);position:relative}.property-image img{width:100%;height:100%;object-fit:cover}.placeholder{height:100%;display:grid;place-items:center;font-size:55px;color:#91a4ab}.status{position:absolute;top:12px;left:12px;background:white;color:#28644a;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:bold}.card-body{padding:16px}.price{font-size:20px;color:var(--navy);font-weight:800}.price small{font-size:11px;color:var(--muted);font-weight:normal}.property-card h3{margin:8px 0}.location{font-size:12px;color:var(--muted)}.features{display:flex;gap:14px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:#657382}.actions{display:flex;gap:9px;margin-top:15px}.actions a{flex:1;text-align:center;padding:10px;border-radius:7px;font-size:12px;font-weight:bold}.call{border:1px solid var(--navy);color:var(--navy)}.wa{background:#e8f5ee;color:#187447}
+.empty{padding:40px 10px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--navy);font-size:19px;margin-bottom:8px}.hidden{display:none!important}
+.how{background:var(--cream);padding:55px 7%;text-align:center}.steps{max-width:1000px;margin:30px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left}.steps article{background:white;padding:22px;border-radius:9px}.steps b{color:#b68b43}.steps h3{color:var(--navy)}.steps p{font-size:13px;color:var(--muted);line-height:1.6}
+.contact{margin:50px auto;max-width:1050px;background:var(--navy);color:white;border-radius:12px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px}.contact h2{color:white;margin:8px 0}.contact p{color:#c8d2dc;font-size:13px}.contact .primary{background:var(--gold);color:var(--navy)}
+footer{padding:25px 6%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+@media(max-width:800px){.menu-btn{display:block}nav{display:none;position:absolute;top:65px;left:0;right:0;background:white;padding:18px 6%;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.hero{min-height:340px}.building-art{opacity:.3;position:absolute;right:-50px}.search-panel{margin:15px 16px 0;grid-template-columns:1fr 1fr}.search-btn{grid-column:1/-1}.property-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hero{padding:48px 6%;min-height:340px}.hero-copy{max-width:100%}.building-art{right:-130px;opacity:.2}.search-panel{grid-template-columns:1fr}.search-btn{grid-column:auto}.section{padding:50px 5%}.section-head{align-items:flex-start;flex-direction:column}.property-grid,.steps{grid-template-columns:1fr}.contact{margin:25px 15px;padding:24px;align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">Estate <span>Finder</span></a>
-      <button id="menuBtn" class="menu-btn" type="button">☰</button>
-      <nav id="nav">
-        <a href="#home">Home</a>
-        <a href="#properties">Properties</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">EF</span> Estate Finder</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false">Menu</button>
+  <nav id="nav"><a href="#home">Home</a><a href="#properties">Properties</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">A simpler way to find property</div>
+      <h1>Find Your Perfect <span>Property.</span></h1>
+      <p>Discover homes, apartments and land available for sale or rent. Explore listings and contact property owners directly.</p>
+      <a class="primary" href="#properties">Explore properties&nbsp; →</a>
     </div>
-  </header>
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-content">
-        <p class="eyebrow">YOUR NEXT HOME STARTS HERE</p>
-        <h1>Find a place<br>to call <span>home.</span></h1>
-        <p>Explore available homes and contact property owners directly.</p>
-        <a class="primary-btn" href="#properties">Explore properties</a>
-      </div>
-    </section>
-    <section class="container search-section" id="properties">
-      <div class="section-heading">
-        <p class="eyebrow">EXPLORE LISTINGS</p>
-        <h2>Find available properties</h2>
-      </div>
-      <div class="search-panel">
-        <input id="searchInput" type="search" placeholder="Search by location or keyword">
-        <select id="typeFilter">
-          <option value="">All property types</option>
-          <option>Apartment</option><option>House</option>
-          <option>Duplex</option><option>Land</option>
-          <option>Commercial</option>
-        </select>
-        <input id="maxPrice" type="number" placeholder="Maximum price (₦)">
-        <button id="searchBtn" type="button">Search</button>
-        <button id="clearFilters" type="button" class="secondary-btn">Clear</button>
-      </div>
-      <p id="resultCount" class="result-count">0 properties</p>
-      <div id="propertyGrid" class="property-grid"></div>
-      <div id="emptyState" class="empty-state hidden">
-        <h3>No properties found</h3>
-        <p>Try changing your search or check back later.</p>
-      </div>
-    </section>
-    <section class="contact-section" id="contact">
-      <div class="container">
-        <p class="eyebrow">NEED HELP?</p>
-        <h2>Looking for a property?</h2>
-        <p>Contact our team for assistance.</p>
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="container">
-      <p>© <span id="year"></span> Estate Finder. All rights reserved.</p>
-    </div>
-  </footer>
-  <script src="app.js"></script>
+    <div class="building-art" aria-hidden="true"><div class="sun"></div><div class="house"><div class="windows"></div></div></div>
+  </section>
+  <section class="search-panel" aria-label="Search properties">
+    <div class="field"><label for="searchInput">Search location or keyword</label><input id="searchInput" type="search" placeholder="e.g. Lekki, house, land"></div>
+    <div class="field"><label for="typeFilter">Property type</label><select id="typeFilter"><option value="">All property types</option><option value="House">House</option><option value="Land">Land</option><option value="Apartment">Apartment</option></select></div>
+    <div class="field"><label for="maxPrice">Maximum price (₦)</label><input id="maxPrice" type="number" min="0" placeholder="Enter maximum price"></div>
+    <button class="search-btn" id="searchBtn" type="button">Search properties</button>
+  </section>
+  <section class="section" id="properties">
+    <div class="section-head"><div><div class="eyebrow">Explore available listings</div><h2>Featured Properties</h2><p class="muted">Browse available properties and contact the owner directly.</p></div><button class="clear" id="clearFilters" type="button">Clear filters</button></div>
+    <div class="meta"><span id="resultCount">Loading properties…</span><span>Estate Finder listings</span></div>
+    <div class="property-grid" id="propertyGrid"></div>
+    <div class="empty hidden" id="emptyState"><strong>No properties available yet</strong>New property listings will appear here. Please check back soon.</div>
+  </section>
+  <section class="how" id="how"><div class="eyebrow">Simple property search</div><h2>How Estate Finder Works</h2><div class="steps">
+    <article><b>01</b><h3>Browse listings</h3><p>Explore properties and review their prices, locations and details.</p></article>
+    <article><b>02</b><h3>Choose a property</h3><p>Compare available options and find a property that suits your needs.</p></article>
+    <article><b>03</b><h3>Contact the owner</h3><p>Use the call or WhatsApp option on a listing to contact its owner.</p></article>
+  </div></section>
+  <section class="contact" id="contact"><div><div class="eyebrow">Need more information?</div><h2>Ready to find your next property?</h2><p>Explore the listings and contact property owners directly.</p></div><a class="primary" href="#properties">View properties →</a></section>
+</main>
+<footer><strong>Estate Finder</strong><span>© <span id="year"></span> Estate Finder. All rights reserved.</span></footer>
+<script>
+"use strict";
+const grid = document.getElementById("propertyGrid");
+let allListings = [];
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[c]));
+}
+function money(value) {
+  return "₦" + Number(value || 0).toLocaleString("en-NG");
+}
+function cleanPhone(value) {
+  return String(value || "").replace(/\D/g, "").replace(/^0/, "234");
+}
+function propertyCard(p) {
+  const phone = cleanPhone(p.phone);
+  const title = escapeHTML(p.title || "Property listing");
+  const photo = p.image
+    ? `<img src="${escapeHTML(p.image)}" alt="${title}" loading="lazy" onerror="this.style.display='none'">`
+    : `<div class="placeholder">⌂</div>`;
+  const wa = phone ? `https://wa.me/${phone}?text=${encodeURIComponent("Hello, I saw your property on Estate Finder: " + (p.title || "Property") + ". Is it available?")}` : "#";
+  const tel = phone ? `tel:${escapeHTML(p.phone)}` : "#";
+  return `<article class="property-card"><div class="property-image">${photo}<span class="status">Available</span></div><div class="card-body"><div class="price">${money(p.price)} <small>${escapeHTML(p.pricePeriod || "")}</small></div><h3>${title}</h3><p class="location">⌖ ${escapeHTML(p.location || "Location not specified")}</p><div class="features"><span>⌂ ${escapeHTML(p.type || "Property")}</span><span>${Number(p.bedrooms) || 0} bedrooms</span></div><p class="muted">${escapeHTML(p.description || "")}</p><div class="actions"><a class="call" href="${tel}">Call owner</a><a class="wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`;
+}
+function renderListings() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const type = document.getElementById("typeFilter").value;
+  const maxValue = Number(document.getElementById("maxPrice").value);
+  const max = maxValue > 0 ? maxValue : Infinity;
+  const filtered = allListings.filter(p => {
+    const words = `${p.title || ""} ${p.location || ""} ${p.type || ""} ${p.description || ""}`.toLowerCase();
+    return (!q || words.includes(q)) && (!type || p.type === type) && Number(p.price || 0) <= max;
+  });
+  grid.innerHTML = filtered.map(propertyCard).join("");
+  document.getElementById("resultCount").textContent = `${filtered.length} ${filtered.length === 1 ? "property" : "properties"} found`;
+  document.getElementById("emptyState").classList.toggle("hidden", filtered.length !== 0);
+}
+async function loadListings() {
+  try {
+    const response = await fetch("./listings.json", {cache:"no-store"});
+    if (!response.ok) throw new Error("Listings file not found");
+    const data = await response.json();
+    allListings = Array.isArray(data) ? data : [];
+  } catch (error) {
+    allListings = [];
+  }
+  renderListings();
+}
+document.getElementById("searchBtn").addEventListener("click", renderListings);
+document.getElementById("searchInput").addEventListener("input", renderListings);
+document.getElementById("typeFilter").addEventListener("change", renderListings);
+document.getElementById("maxPrice").addEventListener("input", renderListings);
+document.getElementById("clearFilters").addEventListener("click", () => {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("typeFilter").value = "";
+  document.getElementById("maxPrice").value = "";
+  renderListings();
+});
+const menuButton = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+menuButton.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(open));
+});
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  nav.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+}));
+document.getElementById("year").textContent = new Date().getFullYear();
+loadListings();
+</script>
 </body>
 </html>
